@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prodesk IT is a premium digital marketing and software development wing. We build pixel-perfect digital experiences, custom web development, search engine optimization, and robust branding strategies.">
+  <meta name="keywords" content="Prodesk IT, Digital Marketing, Web Development, SEO, Software Engineering, Branding, responsive web design">
+  <meta name="author" content="Prodesk IT">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://prodesk-it.example.com/">
+  <meta property="og:title" content="Prodesk IT | Custom Digital Experiences & Software Development">
+  <meta property="og:description" content="We build high-conversion digital experiences, SEO strategies, and bespoke web apps. Pixel-perfect frontend execution and design standards.">
+  <meta property="og:image" content="assets/hero_bg.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Prodesk IT | Custom Digital Experiences & Software Development">
+  <meta property="twitter:description" content="We build high-conversion digital experiences, SEO strategies, and bespoke web apps. Pixel-perfect frontend execution and design standards.">
+  
+  <title>Prodesk IT | Digital Experiences & Software Development</title>
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Header & Navigation
+       ========================================================================== -->
+  <header id="header" class="header">
+    <div class="container nav-container">
+      <!-- Logo -->
+      <a href="#hero" id="brand-logo" class="logo" aria-label="Prodesk IT Home">
+        <svg class="logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        Prodesk IT
+      </a>
+
+      <!-- Navigation & Controllers -->
+      <div class="nav-menu">
+        <nav id="nav-links" class="nav-links" aria-label="Primary Navigation">
+          <li><a href="#hero" class="nav-link" id="nav-item-home">Home</a></li>
+          <li><a href="#about" class="nav-link" id="nav-item-about">About</a></li>
+          <li><a href="#services" class="nav-link" id="nav-item-services">Services</a></li>
+          <li><a href="#contact" class="nav-link" id="nav-item-contact">Contact</a></li>
+        </nav>
+
+        <!-- Dark/Light Theme Controller -->
+        <div class="theme-switch-wrapper">
+          <label class="theme-switch" for="theme-toggle" aria-label="Toggle Theme Mode">
+            <input type="checkbox" id="theme-toggle" aria-label="Toggle dark mode">
+            <div class="slider">
+              <!-- Sun Icon -->
+              <svg class="slider-icon sun" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <!-- Moon Icon -->
+              <svg class="slider-icon moon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </div>
+          </label>
+        </div>
+
+        <!-- Mobile Hamburguer Toggle Button -->
+        <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         Hero Section
+         ========================================================================== -->
+    <section id="hero" class="hero">
+      <div class="hero-glow-1"></div>
+      <div class="hero-glow-2"></div>
+      
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-tagline">
+            <span class="pulse-dot"></span>
+            Prodesk IT Digital Wing
+          </div>
+          <h1>We Build <span>Digital Experiences</span></h1>
+          <p class="hero-desc">
+            We engineer high-performance web applications, drive discoverability through tactical search optimization, and build digital marketing solutions that grow your bottom line.
+          </p>
+          <div class="cta-group">
+            <a href="#services" class="btn btn-primary" id="cta-get-started">
+              Get Started
+              <svg class="btn-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary" id="cta-learn-more">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         About Section (Placeholder for seamless UX flow)
+         ========================================================================== -->
+    <section id="about" style="padding: 100px 0; background-color: var(--bg-primary); transition: background-color var(--transition-normal);">
+      <div class="container">
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+          <span class="section-tag">About Our Agency</span>
+          <h2 class="section-title" style="margin-bottom: 24px;">Who We Are</h2>
+          <p style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.8;">
+            Prodesk IT is a full-service software engineering and digital marketing agency. We combine analytical precision with aesthetic excellence to deliver user-centric software architectures. From optimizing search positioning to deploying scalable web products, we help modern enterprises establish domain authority.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Services Section (CSS Grid Module)
+         ========================================================================== -->
+    <section id="services" class="services-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Expert Capabilities</span>
+          <h2 class="section-title">Core Digital Verticals</h2>
+          <p class="section-subtitle">A cross-disciplinary team delivering responsive engineering, pixel-perfect design, and growth marketing.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 1: Web Development -->
+          <article class="service-card" id="card-webdev">
+            <div class="card-icon-container">
+              <!-- Web Dev Icon -->
+              <svg class="card-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.5 9.4 19.6 12l-3.1 2.6M7.5 14.6 4.4 12l3.1-2.6M14 6.5l-4 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Web Development</h3>
+            <p class="card-desc">We build lightning-fast web applications optimized for SEO, security, and responsiveness. Standard-compliant, high-performance UI frameworks.</p>
+            <a href="#contact" class="card-link" id="link-webdev" aria-label="Learn more about Web Development services">
+              Explore service
+              <svg class="card-link-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Card 2: SEO Optimization -->
+          <article class="service-card" id="card-seo">
+            <div class="card-icon-container">
+              <!-- SEO Icon -->
+              <svg class="card-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M8 10h4M10 8v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Search Optimization</h3>
+            <p class="card-desc">Unlock organic positioning. We conduct comprehensive technical audits, speed profiling, and keyword targeting to place your website on page one.</p>
+            <a href="#contact" class="card-link" id="link-seo" aria-label="Learn more about Search Optimization services">
+              Explore service
+              <svg class="card-link-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Card 3: Digital Marketing -->
+          <article class="service-card" id="card-marketing">
+            <div class="card-icon-container">
+              <!-- Marketing Icon -->
+              <svg class="card-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 20h9M3 20v-8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8M17 20v-4a2 2 0 0 1 2-2h2M10 20v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Digital Marketing</h3>
+            <p class="card-desc">Acquire and retain customers through metrics-driven social media management, targeted PPC campaigns, and conversion rate optimization metrics.</p>
+            <a href="#contact" class="card-link" id="link-marketing" aria-label="Learn more about Digital Marketing services">
+              Explore service
+              <svg class="card-link-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Contact Section (Placeholder for complete user flow)
+         ========================================================================== -->
+    <section id="contact" style="padding: 100px 0; background-color: var(--bg-primary); transition: background-color var(--transition-normal);">
+      <div class="container">
+        <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+          <span class="section-tag">Get in Touch</span>
+          <h2 class="section-title" style="margin-bottom: 24px;">Start Your Project</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 40px;">Have an upcoming project? Let's discuss how we can build high-performance software and marketing for your business.</p>
+          <a href="mailto:info@prodeskit.example.com" class="btn btn-primary" id="btn-email-contact">
+            info@prodeskit.example.com
+            <svg class="btn-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Footer Section
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="logo footer-logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          Prodesk IT
+        </div>
+        
+        <!-- Social Media Links -->
+        <ul class="social-links">
+          <li>
+            <a href="https://github.com" class="social-icon-link" id="social-github" target="_blank" rel="noopener noreferrer" aria-label="Follow Prodesk IT on GitHub">
+              <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com" class="social-icon-link" id="social-linkedin" target="_blank" rel="noopener noreferrer" aria-label="Connect with Prodesk IT on LinkedIn">
+              <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <circle cx="4" cy="4" r="2" fill="currentColor"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://twitter.com" class="social-icon-link" id="social-twitter" target="_blank" rel="noopener noreferrer" aria-label="Follow Prodesk IT on Twitter">
+              <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Prodesk IT. All rights reserved.</p>
+        <ul class="footer-nav">
+          <li><a href="#hero" class="footer-nav-link" id="footer-link-privacy">Privacy Policy</a></li>
+          <li><a href="#hero" class="footer-nav-link" id="footer-link-terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
