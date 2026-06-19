@@ -9,8 +9,8 @@ To demonstrate frontend mastery, this repository provides two separate implement
 ---
 
 ## Live Demo & Version Details
-- **Live URL**: `[Insert your Vercel/Netlify URL here]`
-- **Repository**: `[Insert your Github Repository URL here]`
+- **Live URL**: [https://prodesk-it-landing-page-one.vercel.app/](https://prodesk-it-landing-page-one.vercel.app/)
+- **Repository**: [https://github.com/gauravkasaudhan06/prodesk-it-landing-page](https://github.com/gauravkasaudhan06/prodesk-it-landing-page)
 
 ---
 
