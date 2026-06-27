@@ -1,76 +1,66 @@
-# Prodesk IT Landing Page Module
+# Cash-Flow: Personal Salary & Expense Tracker
 
-Welcome to the digital marketing wing landing page for **Prodesk IT**. This project fulfills the requirements of Sprint 1, demonstrating foundational front-end skills in layout precision, responsive design, dark/light theme systems, micro-interactions, and visual glassmorphism.
-
-To demonstrate frontend mastery, this repository provides two separate implementations:
-1. **Raw CSS Version (`index.html`)**: Built using clean semantic HTML5, Flexbox, and CSS Grid.
-2. **Tailwind CSS Version (`index-tailwind.html`)**: Migrated to Tailwind CSS utility classes, showcasing styling architecture refactoring.
+Welcome to **Cash-Flow**, a premium, high-fidelity Salary & Expense Tracker module built for Sprint 2 (Logic & Data). This module is engineered entirely in vanilla HTML, CSS, and JavaScript (without framework abstractions like React) to demonstrate a strong command of DOM manipulation, asynchronous network requests, browser persistence, and mathematical state calculations.
 
 ---
 
-## Live Demo & Version Details
-- **Live URL**: [https://prodesk-it-landing-page-one.vercel.app/](https://prodesk-it-landing-page-one.vercel.app/)
-- **Repository**: [https://github.com/gauravkasaudhan06/prodesk-it-landing-page](https://github.com/gauravkasaudhan06/prodesk-it-landing-page)
-
----
-
-## Core Features Included
+## Core Features & Phase Deliverables
 
 ### Phase 1: Base MVP (Mandatory - P0)
-- **Responsive Navbar**: Logo left, navigation links (Home, About, Services, Contact) right. Transitions smoothly into a stacked, overlay-based drawer menu on mobile viewports (<768px).
-- **High-Conversion Hero Section**: Custom-designed background with bold typography, custom gradients, and a prominent primary "Get Started" CTA button.
-- **Services Grid Module**: An auto-fitting 3-column CSS Grid rendering cards for Web Development, Search Optimization, and Digital Marketing.
-- **Semantic Footer**: Standard copyright text and custom inline SVG social media links (GitHub, LinkedIn, Twitter) that dynamically align layout settings.
+- **Salary Setup**: Input field to set your monthly income, updating visual cards instantly.
+- **Expense Logger**: Log transactions with item names and monetary amounts.
+- **Mathematical Engine**: Live updates showing: **Total Salary - Total Expenses = Remaining Balance**.
+- **Form Validation**: Clean error highlights and animated toast alerts preventing empty inputs or negative values.
 
-### Phase 2: UI/UX Enhancements (P1)
-- **Theme Controller**: Dark/Light mode toggle built in vanilla JavaScript. Toggles a `.dark` class on the `<body>` element and saves user preferences to `localStorage` for cross-session consistency.
-- **Micro-Interactions**: Hover scales/transitions on all buttons, custom rotating-gradient visual effects on card hover, and translation-based z-axis card lifting (`translate-y-[-8px]`) with smooth box-shadow scaling.
-- **Sticky Glassmorphic Navbar**: Header scrolls with the viewport and locks to the top, morphing into a frosted glass container utilizing `backdrop-filter: blur(16px)` and translucent borders.
+### Phase 2: Persistence & Visualization (P1)
+- **LocalStorage Integration**: Application state automatically serializes and restores on browser refreshes.
+- **Delete Transactions**: Action buttons to remove single expense cards. This automatically updates storage, redrafts the charts, and updates financial totals instantly.
+- **Doughnut/Pie Chart**: Integrates **Chart.js** via CDN to represent the dynamic visual division of "Remaining Balance" vs. "Spent Expenses."
 
-### Phase 3: Stretch Goals & Performance (P2)
-- **Tailwind CSS Migration**: Re-architected all layout, theme toggle, responsive breakpoints, and glassmorphic designs into Tailwind CSS utility classes.
-- **QA & Performance**: Native HTML elements, descriptive ARIA attributes, SVG-based crisp icon elements, and structured metadata optimize the page for 100/100 Lighthouse performance and accessibility rankings.
+### Phase 3: Stretch Goals & External APIs (P2)
+- **Report Generation (PDF)**: Seamless client-side PDF export utilizing **jsPDF** and **jsPDF-AutoTable** containing structural invoice tables, transaction dates, and debt warnings.
+- **Currency Conversion (API)**: A dual-currency toggle (INR $\leftrightarrow$ USD) dynamically fetching rates from the keyless **Frankfurter API** and converting all values (inputs, display numbers, charts, and PDF records) on the fly.
+- **Threshold Alerts**: Triggers a critical red UI card highlight and slides down a warning alert banner when your Remaining Balance drops below **10%** of your total salary.
 
 ---
 
 ## File Structure
+
 ```text
 Prodesk_IT/
-├── assets/
-│   └── hero_bg.png           # High-resolution glowing mesh gradient backdrop
-├── index.html                # Raw CSS version (MVP & UI/UX enhancements)
-├── index-tailwind.html       # Migrated Tailwind CSS version
-├── styles.css                # Raw CSS stylesheets (variables, grid, variables)
-├── script.js                 # Shared JS for menu, stickiness, and theme toggling
-├── README.md                 # Project README documentation
-└── Prompts.md                # Development AI prompts audit log
+├── index.html       # Single-page semantic dashboard structure & CDN imports
+├── styles.css       # Custom design system, glassmorphism panel styles, and warning pulses
+├── script.js        # Core controller logic, state management, API fetches, and exports
+└── README.md        # Technical project documentation
 ```
+
+---
+
+## Libraries & Integration Credits
+
+All third-party tools are injected dynamically via CDN to maintain a zero-configuration footprint:
+1. **Google Fonts**: Google *Outfit* (headers) and *Plus Jakarta Sans* (interface typography).
+2. **FontAwesome Icons**: UI decoration and card branding.
+3. **Chart.js**: Clean, responsive vector charts.
+4. **jsPDF & jsPDF-AutoTable**: Client-side document assembly.
+5. **Frankfurter API**: Reliable currency exchange rates.
 
 ---
 
 ## How to Run Locally
 
-Since the project uses vanilla HTML, CSS, and JS (with standard CDN loading for Tailwind), you can run it using any simple local server.
+You can serve this static dashboard using any basic HTTP web server.
 
-### Option 1: Python HTTP Server (Recommended)
-Open your terminal in the project directory and run:
+### Option 1: Python Server (Recommended)
+Open your terminal in the repository directory and run:
 ```bash
 python -m http.server 8000
 ```
-Then visit:
-- Raw CSS Version: `http://localhost:8000/index.html`
-- Tailwind Version: `http://localhost:8000/index-tailwind.html`
+Then visit [http://localhost:8000/index.html](http://localhost:8000/index.html).
 
-### Option 2: VS Code Live Server
-Right-click on `index.html` and select **Open with Live Server**.
-
----
-
-## Staging Deployment Instructions
-To satisfy deployment protocols, deploy the files using Vercel or Netlify (Vercel is recommended for simplicity):
-1. **GitHub Push**: Commit all files and push them to a public GitHub repository.
-2. **Deploy to Vercel**:
-   - Go to [Vercel](https://vercel.com/) and link your GitHub account.
-   - Import your repository.
-   - Choose the default settings (static directory) and hit **Deploy**.
-3. **Update Links**: Update the placeholders at the top of this `README.md` file with your live deployed URL and repository URL.
+### Option 2: Node.js (http-server)
+If you have npm installed, run:
+```bash
+npx http-server -p 8000
+```
+Then open [http://localhost:8000](http://localhost:8000) in your browser.
