@@ -3,190 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cash-Flow - Premium Vanilla JS Salary and Expense Tracker featuring LocalStorage, real-time analytics, Frankfurter API currency conversion, and jsPDF exports.">
-  <title>Cash-Flow // Personal Salary & Expense Tracker</title>
-  
-  <!-- CSS Stylesheets -->
+  <title>Dev-Detective // GitHub API Hunter</title>
+  <!-- Google Fonts: Space Grotesk (headings) and Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
-
-  <!-- App Header -->
-  <header>
-    <div class="logo-section">
-      <h1><i class="fa-solid fa-wallet"></i> Cash<span>Flow</span></h1>
-    </div>
-    
-    <div class="actions-section">
-      <!-- Currency Switcher Slider -->
-      <div class="currency-toggle-wrapper" id="currencyToggleBtn" title="Toggle Currency State">
-        <div class="currency-option active" id="optINR">INR</div>
-        <div class="currency-option" id="optUSD">USD</div>
-        <div class="currency-slider"></div>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <h1 class="logo-title">DEV-DETECTIVE</h1>
+        <span class="logo-badge">API HUNTER</span>
       </div>
-      
-      <!-- Export Report Button -->
-      <button class="btn-secondary" id="exportPdfBtn">
-        <i class="fa-solid fa-file-pdf"></i> Export Report
+
+      <!-- Mode Switcher -->
+      <div class="mode-switcher-container">
+        <div class="mode-tabs">
+          <button class="mode-tab active" id="btn-mode-single" data-mode="single">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            Single Search
+          </button>
+          <button class="mode-tab" id="btn-mode-battle" data-mode="battle">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Developer Battle
+          </button>
+        </div>
+      </div>
+
+      <!-- Token / Config Trigger -->
+      <button class="icon-btn" id="btn-toggle-config" title="API Configuration">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
       </button>
-    </div>
-  </header>
+    </header>
 
-  <!-- Threshold Alert Banner (Slides down when Remaining Balance < 10% of salary) -->
-  <div class="alert-banner-container" id="thresholdAlertBanner">
-    <div class="alert-banner">
-      <div class="alert-content">
-        <i class="fa-solid fa-circle-exclamation"></i>
-        <span><strong>Critical Alert:</strong> Remaining balance is less than 10% of your total salary! Please review your expenses.</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Dashboard Main Grid Container -->
-  <main class="dashboard-container">
-    
-    <!-- Left Column: Settings and Input Forms -->
-    <section class="side-panel">
-      
-      <!-- Salary Setup Module -->
-      <div class="glass-panel glass-card">
-        <h2 class="card-title salary"><i class="fa-solid fa-money-bill-wave"></i> Income Stream</h2>
-        
-        <form id="salaryForm" novalidate>
-          <div class="input-group">
-            <label class="input-label" for="salaryInput">Total Salary</label>
-            <div class="input-wrapper">
-              <span class="input-icon" id="salaryIconSymbol">₹</span>
-              <input type="number" id="salaryInput" class="form-input" placeholder="Enter total salary amount" min="1" step="any" required>
-            </div>
+    <!-- Token configuration (hidden by default) -->
+    <section class="config-panel collapsed" id="config-panel">
+      <div class="config-content">
+        <div class="config-header">
+          <h3>GitHub API Credentials</h3>
+          <p>By default, GitHub restricts unauthenticated rate limits to 60 queries/hr. Supply a Personal Access Token (PAT) to bump this to 5,000 queries/hr.</p>
+        </div>
+        <div class="config-input-group">
+          <label for="input-pat">GitHub PAT (Optional):</label>
+          <div class="input-with-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="field-icon"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <input type="password" id="input-pat" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
           </div>
-          <button type="submit" class="btn-primary" id="saveSalaryBtn">
-            <i class="fa-solid fa-floppy-disk"></i> Update Income
-          </button>
-        </form>
+          <button class="btn btn-save" id="btn-save-config">Save Token</button>
+        </div>
+        <div class="token-status" id="token-status-msg"></div>
       </div>
-
-      <!-- Add Expense Form Module -->
-      <div class="glass-panel glass-card">
-        <h2 class="card-title"><i class="fa-solid fa-cart-plus"></i> Log Expense</h2>
-        
-        <form id="expenseForm" novalidate>
-          <div class="input-group">
-            <label class="input-label" for="expenseNameInput">Expense Name</label>
-            <div class="input-wrapper">
-              <span class="input-icon"><i class="fa-solid fa-tag"></i></span>
-              <input type="text" id="expenseNameInput" class="form-input" placeholder="e.g. Groceries, Rent" required>
-            </div>
-          </div>
-          
-          <div class="input-group">
-            <label class="input-label" for="expenseAmountInput">Expense Amount</label>
-            <div class="input-wrapper">
-              <span class="input-icon" id="expenseIconSymbol">₹</span>
-              <input type="number" id="expenseAmountInput" class="form-input" placeholder="Enter expense amount" min="1" step="any" required>
-            </div>
-          </div>
-          
-          <button type="submit" class="btn-primary">
-            <i class="fa-solid fa-plus"></i> Add Transaction
-          </button>
-        </form>
-      </div>
-
     </section>
 
-    <!-- Right Column: Analytics, Cards, and Expense History -->
-    <section class="main-panel">
-      
-      <!-- Top Metrics Dashboard Cards -->
-      <div class="summary-grid">
-        
-        <!-- Total Salary Display Card -->
-        <div class="glass-panel summary-card salary-card">
-          <div class="summary-info">
-            <span class="summary-label">Total Salary</span>
-            <span class="summary-value" id="valSalary">₹0.00</span>
-          </div>
-          <div class="summary-icon-wrapper">
-            <i class="fa-solid fa-scale-balanced"></i>
-          </div>
-        </div>
+    <!-- MAIN BODY -->
+    <main class="app-main">
 
-        <!-- Total Expenses Display Card -->
-        <div class="glass-panel summary-card expenses-card">
-          <div class="summary-info">
-            <span class="summary-label">Total Expenses</span>
-            <span class="summary-value" id="valExpenses">₹0.00</span>
-          </div>
-          <div class="summary-icon-wrapper">
-            <i class="fa-solid fa-receipt"></i>
-          </div>
-        </div>
-
-        <!-- Remaining Balance Display Card -->
-        <div class="glass-panel summary-card balance-card" id="balanceCard">
-          <div class="summary-info">
-            <span class="summary-label">Remaining Balance</span>
-            <span class="summary-value" id="valBalance">₹0.00</span>
-          </div>
-          <div class="summary-icon-wrapper">
-            <i class="fa-solid fa-chart-line"></i>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Mid-Section Grid: Analytics Chart and Expense List -->
-      <div class="analytics-section">
-        
-        <!-- Chart.js Visualization Card -->
-        <div class="glass-panel chart-card">
-          <h2 class="card-title"><i class="fa-solid fa-chart-pie"></i> Visual Breakdown</h2>
-          <div class="chart-wrapper">
-            <canvas id="balanceChart"></canvas>
-            <!-- Overlay shown when no data exists -->
-            <div class="no-data-overlay" id="chartNoDataOverlay">
-              <i class="fa-solid fa-chart-pie no-data-icon"></i>
-              <p class="no-data-text">Set your salary and add expenses<br>to view live data visualization.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Expense Transactions History List -->
-        <div class="glass-panel history-card">
-          <div class="history-card-header">
-            <h2 class="card-title"><i class="fa-solid fa-history"></i> Expense History</h2>
-            <button class="clear-btn" id="clearAllExpensesBtn" title="Clear all expenses">
-              <i class="fa-solid fa-trash-can"></i> Clear All
+      <!-- SINGLE SEARCH INTERFACE -->
+      <section class="search-section" id="single-search-view">
+        <form class="search-form" id="single-search-form">
+          <div class="search-input-wrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="single-username-input" placeholder="Search GitHub username..." required autocomplete="off">
+            <button type="button" class="clear-btn hidden" id="single-clear-btn" aria-label="Clear search">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
           </div>
-          
-          <div class="expense-list" id="expenseListContainer">
-            <!-- Dynamically populated or empty state fallback -->
-            <div class="empty-state" id="emptyStatePlaceholder">
-              <span class="empty-state-icon"><i class="fa-solid fa-receipt"></i></span>
-              <p>No transactions logged yet.<br>Fill the forms to get started!</p>
-            </div>
+          <button type="submit" class="btn btn-search">Search</button>
+        </form>
+
+        <!-- Search Results Panel -->
+        <div class="results-container" id="single-results-container">
+          <!-- Profile Card Render Area (dynamic) -->
+          <div class="welcome-card" id="single-welcome-card">
+            <div class="welcome-icon">🕵️‍♂️</div>
+            <h2>Search GitHub Users</h2>
+            <p>Enter a GitHub developer handle above to run diagnostics, fetch repository metrics, and index portfolio stats.</p>
           </div>
         </div>
+      </section>
 
-      </div>
 
-    </section>
-  </main>
+      <!-- BATTLE MODE INTERFACE (Hidden initially) -->
+      <section class="search-section hidden" id="battle-view">
+        <form class="search-form battle-form" id="battle-search-form">
+          <div class="battle-inputs">
+            <div class="search-input-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="12" cy="12" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path></svg>
+              <input type="text" id="battle-user1-input" placeholder="Username 1..." required autocomplete="off">
+            </div>
+            <div class="battle-vs">VS</div>
+            <div class="search-input-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="12" cy="12" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path></svg>
+              <input type="text" id="battle-user2-input" placeholder="Username 2..." required autocomplete="off">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-battle">Commence Battle</button>
+        </form>
 
-  <!-- Container for Validation Toast Alerts -->
-  <div class="toast-container" id="toastContainer"></div>
+        <!-- Battle Results Grid -->
+        <div class="battle-results-container" id="battle-results-container">
+          <div class="welcome-card">
+            <div class="welcome-icon">⚔️</div>
+            <h2>Developer Battle Arena</h2>
+            <p>Input two usernames and compare their stargazers weight across public repositories. Only one dev will emerge victorious!</p>
+          </div>
+        </div>
+      </section>
 
-  <!-- Third-Party CDNs (Chart.js and jsPDF) -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+    </main>
 
-  <!-- Core Script File -->
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Sprint 3: The API Hunter // Prodesk IT Pipeline</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript file -->
   <script src="script.js"></script>
 </body>
 </html>
